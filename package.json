@@ -1,0 +1,13 @@
+{
+  "name": "medical-record-skill",
+  "version": "0.1.0",
+  "description": "Agent skill: archive, convert, analyze and present real medical records.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "medical-record-skill": "bin/install.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

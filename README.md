@@ -9,7 +9,7 @@
 | **阶段一：转化** | 一个人的原始医疗文档（PDF、扫描件、照片、导出文件，任何语言） | 源文件归档 `source/`；格式化数据 `records/`：每条记录一个文件，统一成一种语言，有总索引，能追溯到原件页码 | [stage1-convert.md](stage1-convert.md) |
 | **阶段二：分析** | `records/` 和 `profile.md` | 非专业版和专业版两份综合分析报告，包括：<br>· 全部化验的深度分析和趋势<br>· 病情的前因后果和目前阶段<br>· 参考诊断意见（含罕见病和接近临界点的潜在问题）<br>· 治疗选项，以及世界各地的费用和疗效<br>· 建议<br>独立疾病和相关疾病分开总结 | [stage2-analyze.md](stage2-analyze.md) |
 | 阶段二补充：**定向分析** | 已有的 `records/`、`analysis/tables/`，加一个具体问题（分析方案或可疑事项） | 针对这个问题的结果，单独存放在 `analysis/targeted/T<NN>_…/`，写明对全面分析的影响 | [stage2-targeted.md](stage2-targeted.md) |
-| **阶段三：展示** | 阶段二的报告，或定向分析的结果 | 只在调用者要时做，形式由调用者决定。先写成统一的展示数据，再生成要的形式；流程带一个样板网页作示范（可切换非专业版和专业版，3 种风格、4 种字体大小），不强制使用 | [stage3-present.md](stage3-present.md) |
+| **阶段三：展示** | 阶段二的报告，或定向分析的结果 | 只在调用者要时做。流程只规定显示规则和输出步骤；做成网页、PDF 还是别的，用什么版式和工具，由调用者决定。带一个样板网页作示范，不是默认 | [stage3-present.md](stage3-present.md) |
 
 以后有新文件，走 **入库** 流程：[intake.md](intake.md)。新文件放进 `inbox/`，经过归档、转化、核对、封存进入 `records/`，再按需要更新阶段二和阶段三。
 
@@ -55,7 +55,7 @@ patients/
 - [templates/report.md](templates/report.md)：阶段二报告格式（两个版本）
 - [templates/patient-readme.md](templates/patient-readme.md)：每个人文件夹的入口说明（给用户看）
 - [templates/verify.md](templates/verify.md)：一条待核对事项；[templates/verify-index.md](templates/verify-index.md)：待核对清单
-- [templates/site/](templates/site/)：阶段三的样板网页（`index.html`），示范展示效果，不强制使用；展示数据的格式见 stage3-present.md 第 2 步
+- [templates/site/](templates/site/)：阶段三的一个样板网页，示范一种展示效果，不是默认，也不强制使用；用法和数据格式见它自己的 README.md
 
 ## 工具
 

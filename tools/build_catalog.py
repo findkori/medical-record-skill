@@ -55,8 +55,7 @@ DESCRIBE = [
     ("analysis/tables/background.csv", "table", "internal", "Background items (sex, date of birth and others)."),
     ("analysis/tables/*.csv", "table", "internal", "Stage 2 table."),
     ("verify/INDEX.md", "verify", "user", "Items the user is asked to check (V numbers), with status and impact; one file per item in verify/."),
-    ("present/INDEX.md", "present", "internal", "Register of presentation outputs: unit, form, file or address, analysis version, checks."),
-    ("present/*/report-data.js", "present", "internal", "Presentation data of one unit."),
+    ("present/INDEX.md", "present", "internal", "Register of presentation outputs: unit, form, file or address, method, analysis version, checks."),
     ("present/*/*", "present", "user", "Presentation output."),
     ("records/index.csv", "records", "internal", "One row per record (R number): date, type, specialty, institution, problems, file, source pages."),
     ("records/problems.csv", "records", "internal", "Problem codes with SNOMED CT concepts (optional note column)."),
@@ -83,7 +82,7 @@ RULES = [
     "sections are [first_line, last_line, level, title], 1-based, valid at git_head. If an indexed file changed since, rebuild first.",
     "source/ is sealed: do not open source files without the user's permission. work/ is local-only and may hold identifiers.",
     "Anything shown to the user that depends on an open verify item is marked as unconfirmed.",
-    "Presentation: the caller decides whether and in what form; say which method you will use before building it. Outputs carry no ID numbers, phone numbers, e-mails or street addresses.",
+    "Presentation: the caller decides whether, in what form and with what tool; there is no fixed page or PDF format. Say which method you will use before building it. Outputs carry no ID numbers, phone numbers, e-mails or street addresses.",
     "When you tell the user about a file, give its full path; README.md is the user's entry point.",
     "This catalog is local: never copy it into present/ or publish it.",
 ]

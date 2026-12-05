@@ -16,7 +16,7 @@ patients/
   roster.md                   # 病人总表：编号、姓名、阶段、会话
   p<NNN>/
     catalog.json                # 给 agent 的快速索引：每个文件是什么、表格行数和列名、文档各节的起止行号、待核对事项的状态；由 tools/build_catalog.py 生成，只在本地用
-    README.md                   # 给用户的入口：文件夹完整路径、想看什么打开哪个文件、核对完怎么告诉 Claude（模板：templates/patient-readme.md）
+    README.md                   # 给用户的入口：文件夹完整路径、想看什么打开哪个文件、核对完怎么告诉助手（模板：templates/patient-readme.md）
     profile.md                  # 基本资料：姓名、性别、出生日期、居住史、家族史、生活习惯（模板：templates/profile.md）
     inbox/                      # 入口：新文件放这里，入库后移走，平时是空的（见 intake.md）
     source/                     # 源文件归档：入库后只读、不再读取
@@ -36,8 +36,8 @@ patients/
         T<NN>_<YYYY-MM-DD>_<kebab-topic>/   # plan.md、tables/、result.md、review.md
     present/                    # 阶段三展示（见 stage3-present.md）
       INDEX.md                  # 输出登记表
-      main/                     # 全面分析：report-data.js、index.html、pdf/、other/
-      T<NN>/                    # 定向分析，结构同上
+      main/                     # 全面分析的输出；里面放什么、怎么命名，由所选的做法决定
+      T<NN>/                    # 定向分析的输出
     verify/                     # 待核对事项：发现的矛盾、可疑数值、数据偏移，每条一个文件，提醒用户核对（见 verify.md）
       INDEX.md                  # 待核对清单，开头写位置和使用说明（模板：templates/verify-index.md）
       V<NN>_<发现日期>_<kebab 题目>.md

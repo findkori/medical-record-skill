@@ -6,11 +6,24 @@
 
 ## 入口
 
-把新文件放进这个人的 `patients/p<NNN>/inbox/`，然后告诉负责这个人的会话："inbox 里有新文件"。
+把新文件放进这个人的 `patients/p<NNN>/inbox/`，然后告诉助手："p<NNN> 的 inbox 里有新文件"。
 
-- 不知道属于谁的文件，或者是新的人，先交给负责整个项目的会话处理。
+- 是新的人，或者还没有 `patients/` 文件夹：先按下面"新的人"建好文件夹。
+- 不知道属于谁的文件，先问用户，不猜。
 - 可以一次放很多个文件，格式不限：PDF、扫描件、照片、Word、导出包。
 - 有密码的文件，处理时向用户要密码。密码不写进任何文件。
+
+## 新的人
+
+第一次给某个人整理资料时：
+
+1. 还没有 `patients/` 的，先问用户放在哪里，说明完整路径，等用户同意再建；同时按 [templates/roster.md](templates/roster.md) 建 `patients/roster.md`（病人总表）。
+2. 取总表里的下一个编号 `p<NNN>`（用过的不再分配），说明完整路径 `patients/p<NNN>/` 再建。
+3. 按 [naming.md](naming.md) 第 1 节建子文件夹：`inbox/`、`source/`、`records/`、`analysis/`、`present/`、`verify/`、`work/`。
+4. 按模板写：`profile.md`（[templates/profile.md](templates/profile.md)，先填用户告诉你的，其余在阶段一补）、`source/SOURCES.md`（[templates/sources.md](templates/sources.md)）、`verify/INDEX.md`（[templates/verify-index.md](templates/verify-index.md)）、`README.md`（[templates/patient-readme.md](templates/patient-readme.md)，填上完整路径）。
+5. 在总表里加一行。
+6. 想用版本库管理的，在这个人的文件夹里单独建一个，把 `work/` 和 `catalog.json` 以外的东西纳入；里面是真实的个人和医学资料，不加远程、不推送，除非用户明确要求并知道后果。
+7. 用 [tools/build_catalog.py](tools/build_catalog.py) 生成 `catalog.json`。然后让用户把文件放进 `inbox/`，按下面的步骤入库。
 
 ## 步骤
 

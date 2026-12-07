@@ -62,20 +62,26 @@ def pages_of(v):
 
 
 def source_pages(sources_md):
-    """{S01: page count} from the first table of SOURCES.md (columns 编号 and 页数)."""
+    """{S01: page count} from the first table of SOURCES.md.
+
+    The table may be written in any language: the source number is the first column that holds
+    S<NN>, and the page count column is found by its header (页数, Pages, Page count ...)."""
     out = {}
     if not sources_md.exists():
         return out
+    pages_names = {"页数", "頁數", "pages", "page count", "pages count", "no. of pages", "number of pages"}
     header = None
     for line in sources_md.read_text(encoding="utf-8").splitlines():
         if not line.startswith("|"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if "编号" in cells and "页数" in cells:
-            header = cells
+        lowered = [c.lower() for c in cells]
+        if any(c in pages_names for c in lowered):
+            header = lowered
+            col = next(i for i, c in enumerate(lowered) if c in pages_names)
             continue
         if header and len(cells) == len(header) and re.match(r"^S\d+$", cells[0]):
-            n = re.match(r"^\d+", cells[header.index("页数")])
+            n = re.match(r"^\d+", cells[col])
             if n:
                 out[cells[0]] = int(n.group(0))
     return out

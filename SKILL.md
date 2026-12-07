@@ -9,7 +9,7 @@ description: Organize a person's or a family's real medical records end to end. 
 
 ## 先弄清三件事
 
-1. **资料放在哪。** 每个人一个文件夹，放在一个 `patients/` 文件夹下（结构见 [naming.md](naming.md)）。用户已经有这个结构的，先读 `patients/roster.md` 找到这个人；还没有的，先说明要建在哪个完整路径、会建哪些文件夹，等用户同意再建。
+1. **资料放在哪。** 每个人一个文件夹，放在一个 `patients/` 文件夹下（结构见 [naming.md](naming.md)）。用户已经有这个结构的，先读 `patients/roster.md` 找到这个人；还没有的，按 [intake.md](intake.md) 的"新的人"来：先说明要建在哪个完整路径，等用户同意再建。
 2. **这个人做到哪一步。** 先读他文件夹里的 `catalog.json`（快速索引），再看 `verify/INDEX.md` 里还有没有待核对事项。只打开要用的文件和章节。
 3. **调用方自己的设置。** 用户的项目如果有自己的设置文件（例如 `AGENTS.md`、`CLAUDE.md`），按它来：装了哪些工具、版本库怎么管、用什么语言。这个 skill 不假设本机路径、工具或账号。
 

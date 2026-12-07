@@ -9,11 +9,11 @@
 
 ## 1. 每个人的文件夹树
 
-所有人放在 `patients/` 下，每人一个文件夹，按顺序编号：`p001`、`p002`……三位数字，用过的编号不再分配给别人。路径里不出现姓名。编号和姓名的对应写在 `patients/roster.md`（病人总表），总表也列出每个人做到哪个阶段、对应哪个会话。归档的旧版本放在 `archive/`，文件名以编号开头，例如 `p001_run1_<日期>.zip`。
+所有人放在 `patients/` 下，每人一个文件夹，按顺序编号：`p001`、`p002`……三位数字，用过的编号不再分配给别人。路径里不出现姓名。编号和姓名的对应写在 `patients/roster.md`（病人总表，模板 [templates/roster.md](templates/roster.md)），总表也列出每个人做到哪个阶段。归档的旧版本放在 `archive/`，文件名以编号开头，例如 `p001_run1_<日期>.zip`。
 
 ```
 patients/
-  roster.md                   # 病人总表：编号、姓名、阶段、会话
+  roster.md                   # 病人总表：编号、姓名、各阶段进度
   p<NNN>/
     catalog.json                # 给 agent 的快速索引：每个文件是什么、表格行数和列名、文档各节的起止行号、待核对事项的状态；由 tools/build_catalog.py 生成，只在本地用
     README.md                   # 给用户的入口：文件夹完整路径、想看什么打开哪个文件、核对完怎么告诉助手（模板：templates/patient-readme.md）

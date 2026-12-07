@@ -4,7 +4,7 @@
 
 ## 安装
 
-需要 Node.js 18 或更新版本。装到当前用户的 `~/.claude/skills/medical-record`：
+需要 Node.js 18 或更新版本和 git（npx 从 GitHub 取代码时要用）。装到当前用户的 `~/.claude/skills/medical-record`：
 
 ```
 npx -y github:findkori/medical-record-skill
@@ -34,7 +34,7 @@ npx -y github:findkori/medical-record-skill
 
 ```
 patients/
-  roster.md     # 病人总表：编号、姓名、阶段、会话
+  roster.md     # 病人总表：编号、姓名、各阶段进度
   p<NNN>/       # 每人一个文件夹，按顺序编号，路径里不出现姓名
     README.md     # 给用户的入口：东西在哪、怎么看、怎么回复
     catalog.json  # 给 agent 的快速索引：先读它，再只打开要用的文件和章节
@@ -62,6 +62,7 @@ patients/
 
 ## 模板
 
+- [templates/roster.md](templates/roster.md)：病人总表
 - [templates/profile.md](templates/profile.md)：个人基本资料和背景
 - [templates/sources.md](templates/sources.md)：来源登记表
 - [templates/record.md](templates/record.md)：记录文件和合并阅读版的格式
@@ -87,3 +88,5 @@ patients/
 - [references/ai-diagnosis-methods.md](references/ai-diagnosis-methods.md)：AI 找出疑难病、罕见病和早期风险的方法，以及本流程借鉴了哪些
 - [references/analysis-checklists.md](references/analysis-checklists.md)：阶段二的核对清单：衍生指标、模式库、用药审查、发现清单、独立复核
 - [references/biovar-ricos2014.csv](references/biovar-ricos2014.csv)：常用化验项目的个体内生物学变异（CVi，Ricós 2014 表），用来算 RCV；项目代号和计算脚本一致
+  - **出处和版权：** 数值摘自 Ricós C 等整理的生物学变异数据库 2014 年版（Desirable biological variation database specifications，发布在 [Westgard 网站](https://www.westgard.com/clia-and-quality-regulation-requirements/quality-requirements/biodatabase1.html)；数据库的方法见 Ricós C et al. Current databases on biological variation: pros, cons and progress. Scand J Clin Lab Invest 1999;59:491–500）。数值的版权归原作者，这里只摘了算 RCV 常用的几十项，每行都注明出处。
+  - 这份表是备选：较新的数值先查 [EFLM 生物学变异数据库](https://biologicalvariation.eu/)（见 stage2-analyze.md 第 3 步），查到的写进这个人的 `analysis/tables/biovar.csv`，并在 `source` 列写明。

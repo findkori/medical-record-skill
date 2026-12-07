@@ -1,96 +1,172 @@
-# 个人医疗记录：归档、分析与展示
+<p align="center"><img src="docs/media/icon.png" width="112" alt="Kori icon"></p>
+<h1 align="center">Kori</h1>
+<p align="center">An agent skill that turns a family's real medical records<br>into organized, traceable records and reports you can read.</p>
+<p align="center">
+  <a href="README.zh-CN.md">中文说明</a> ·
+  <a href="https://findkori.com">Website</a> ·
+  <a href="https://findkori.com/#demo">Live demo</a> ·
+  <a href="#install">Install</a>
+</p>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/agent%20skill-Claude%20Code-8a63d2" alt="Agent skill for Claude Code">
+  <img src="https://img.shields.io/badge/node-%E2%89%A518-339933" alt="Node.js 18 or later">
+  <img src="https://img.shields.io/badge/python-3-3776ab" alt="Python 3">
+</p>
 
-这个文件夹是通用流程，不含任何个人信息，作为 skill 分享；入口是 [SKILL.md](SKILL.md)。本机的具体设置（路径、已装工具、会话规则、版本库）写在调用方项目自己的设置文件里。
+<p align="center"><a href="https://findkori.com/#demo"><img src="docs/media/demo-overview.png" width="760" alt="A report produced by the skill for a fictional patient: one-line summary, three key lab changes, and key points with record numbers"></a></p>
+<p align="center"><sub>A report for a <b>fictional</b> patient, from the <a href="https://findkori.com/#demo">live demo</a>. Every point links back to a record number.</sub></p>
 
-## 安装
+Kori gives your AI assistant one fixed way to handle real medical records: scans,
+photos, PDFs and hospital exports, in any language. The assistant **converts** them
+into one record per visit or result, **analyzes** them into two reports — one in plain
+language for the patient and family, one for clinicians — and, only when you ask,
+**presents** them as a web page, a PDF or whatever form you choose.
 
-需要 Node.js 18 或更新版本和 git（npx 从 GitHub 取代码时要用）。装到当前用户的 `~/.claude/skills/medical-record`：
+It is for the family member who keeps a folder of lab results and discharge letters and
+wants to walk into the next appointment knowing what changed, what is still unclear,
+and what to ask.
 
-```
+Everything stays on your own computer. Kori is reference material for talking with a
+doctor; it is not a diagnosis.
+
+## Convert → analyze → present
+
+Each stage uses only the output of the one before it. When a later stage finds a gap
+or an error, the assistant goes back, fixes it there, and regenerates what follows.
+
+<p align="center"><img src="docs/media/flow.png" width="720" alt="The three stages with their inputs and outputs, plus intake, targeted analysis and the to-check list"></p>
+
+| Stage | In | Out |
+| --- | --- | --- |
+| **1. Convert** | Original documents, any format, any language | Sealed, renamed originals in `source/`; one file per record in `records/`, with an index back to the page it came from |
+| **2. Analyze** | `records/` and the person's profile | A plain-language report and a clinician report: every lab trend, derived indices (eGFR, FIB-4 and more), the course of each condition, differential diagnoses including rare diseases, treatment options, an independent review |
+| **3. Present** | The reports, or one targeted answer | Only when asked: a web page, a PDF, a one-page summary for the doctor — the form is your call |
+
+New documents later go through **intake**: drop them into `inbox/` and the assistant
+deduplicates, converts, checks and seals them, then asks whether to update the
+analysis. A single question ("Is her kidney function getting worse?") gets a
+**targeted analysis** of its own, filed apart from the main report.
+
+## Trends you can trust
+
+Lab results are read as trends, one laboratory at a time. A change only counts when
+it is larger than the test's normal biological variation (the reference change value),
+and a slow drift that stays inside the normal range is still reported. The arithmetic
+is done by a small script, so the same input always gives the same numbers.
+
+<p align="center"><img src="docs/media/demo-trends.png" width="720" alt="eGFR falling from 80 to 48 over three years, with the normal band and thresholds"></p>
+
+## Problems go on a list, not into a footnote
+
+When two records disagree, a value looks wrong, or a laboratory changed its method,
+the assistant files the problem in the person's `verify/` folder: both versions side
+by side with their sources, why it matters, how the report treats it for now, and
+steps you can follow to check it — easiest first. Anything in the report that depends
+on an open item is marked *unconfirmed*.
+
+<p align="center"><img src="docs/media/demo-verify.png" width="720" alt="To-check item V01: two potassium results on the same day, 5.9 and 4.6, with sources, why it matters and how to check"></p>
+
+## Built to be checked
+
+- **Traceable.** Every record names its source file and page; every statement in a
+  report names its record (`R0047`) or reference.
+- **Sealed originals.** Source files are renamed, made read-only and sealed once
+  checked. Later work reads only the records; looking at an original again needs your OK.
+- **Nothing left out.** Medications, labs, imaging, visits, operations and allergies
+  are kept as written — no summarizing, no rounding, also in translation.
+- **Asks before it shares.** Nothing is pushed, uploaded or published without telling
+  you where it goes and who can see it.
+- **Light on context.** Each person's folder has a `catalog.json`; the assistant reads
+  it first and opens only the lines it needs.
+- **Not your doctor.** The output is reference material and questions to bring to an
+  appointment. It never changes a treatment.
+
+## See it in 46 seconds
+
+<p align="center"><a href="https://findkori.com/#video"><img src="docs/media/video-poster.jpg" width="640" alt="Promo video: the whole workflow in 46 seconds"></a></p>
+<p align="center"><sub><a href="https://findkori.com/#video">Watch the video on findkori.com</a></sub></p>
+
+## Install
+
+Requirements: [Node.js](https://nodejs.org/) 18 or later and
+[git](https://git-scm.com/) for the installer; Python 3 for the three helper scripts
+(standard library only).
+
+```bash
 npx -y github:findkori/medical-record-skill
 ```
 
-- **更新：** 再运行一次同一条命令。装好或更新后，新开的会话就会用上新版。
-- **热部署（改了马上生效）：** 手边有这个 skill 的本地副本（例如自己维护的版本库）时，加 `--link <本地副本文件夹>`，skills 目录会链接到那个文件夹，改动立刻生效，不用重装。
-- 其他选项：`--project`（装到当前项目的 `.claude/skills/`）、`--dir <skills 文件夹>`、`--status`、`--uninstall`。安装器只替换或删除自己装的东西；目标位置已有别的文件夹时会停下，加 `--force` 才替换。
-- 仓库是私有的时候，运行的机器要能用 git 访问这个仓库。
+This installs the skill to `~/.claude/skills/medical-record`, where
+[Claude Code](https://claude.com/claude-code) finds it. Start a new session to load it.
 
-## 三个阶段
+| Command | What it does |
+| --- | --- |
+| *the same command again* | Update to the latest version |
+| `… --link <folder>` | Hot deploy: link the skill folder to a local copy, so every edit is live at once |
+| `… --project` | Install into `.claude/skills/` of the current project instead |
+| `… --dir <skills folder>` | Install into another skills folder |
+| `… --status` | Show what is installed |
+| `… --uninstall` | Remove it |
 
-| 阶段 | 输入 | 输出 | 说明文档 |
-|---|---|---|---|
-| **阶段一：转化** | 一个人的原始医疗文档（PDF、扫描件、照片、导出文件，任何语言） | 源文件归档 `source/`；格式化数据 `records/`：每条记录一个文件，统一成一种语言，有总索引，能追溯到原件页码 | [stage1-convert.md](stage1-convert.md) |
-| **阶段二：分析** | `records/` 和 `profile.md` | 非专业版和专业版两份综合分析报告，包括：<br>· 全部化验的深度分析和趋势<br>· 病情的前因后果和目前阶段<br>· 参考诊断意见（含罕见病和接近临界点的潜在问题）<br>· 治疗选项，以及世界各地的费用和疗效<br>· 建议<br>独立疾病和相关疾病分开总结 | [stage2-analyze.md](stage2-analyze.md) |
-| 阶段二补充：**定向分析** | 已有的 `records/`、`analysis/tables/`，加一个具体问题（分析方案或可疑事项） | 针对这个问题的结果，单独存放在 `analysis/targeted/T<NN>_…/`，写明对全面分析的影响 | [stage2-targeted.md](stage2-targeted.md) |
-| **阶段三：展示** | 阶段二的报告，或定向分析的结果 | 只在调用者要时做。流程只规定显示规则和输出步骤；做成网页、PDF 还是别的，用什么版式和工具，由调用者决定。带一个样板网页作示范，不是默认 | [stage3-present.md](stage3-present.md) |
+The installer only replaces or removes what it installed itself; if another folder is
+already at the target it stops, unless you add `--force`.
 
-以后有新文件，走 **入库** 流程：[intake.md](intake.md)。新文件放进 `inbox/`，经过归档、转化、核对、封存进入 `records/`，再按需要更新阶段二和阶段三。
+## Use
 
-每个阶段只用上一个阶段的输出。发现前面有遗漏或错误，就回到那个阶段修正，再往下重新生成。
+Talk to the assistant as you normally would. It first works out where the records
+live, how far this person has got, and what your own project settings say, then reads
+only the document the task needs.
 
-## 每个人的文件夹
+| You say | What happens |
+| --- | --- |
+| "Here are my mother's lab results and discharge letters from the last few years — please sort them out." | Intake and stage 1: it proposes a folder, waits for your OK, archives and seals the originals, extracts every page into records, and lists anything it is unsure about. |
+| "Do a full analysis: one version I can read, one for her doctor." | Stage 2: lab trends and derived indices, medication and rare-disease checks, an independent review, two reports. |
+| "Is her kidney function getting worse?" | A targeted analysis filed in `analysis/targeted/T01_…/`, with what it changes in the full analysis. |
+| "Make a web page I can print for next week's appointment." | Stage 3: it asks who will read it and in what form, suggests a method, then builds and checks it. |
+| "I found the original — the potassium was 4.6." | The to-check item is closed, the record corrected, and the affected tables and reports rerun. |
 
-完整的文件夹树和命名规则见 [naming.md](naming.md)。概要：
+Each person gets a numbered folder; names never appear in paths.
 
 ```
 patients/
-  roster.md     # 病人总表：编号、姓名、各阶段进度
-  p<NNN>/       # 每人一个文件夹，按顺序编号，路径里不出现姓名
-    README.md     # 给用户的入口：东西在哪、怎么看、怎么回复
-    catalog.json  # 给 agent 的快速索引：先读它，再只打开要用的文件和章节
-    profile.md    # 基本资料和背景
-    inbox/        # 入口：新文件放这里
-    source/       # 源文件归档，规范命名，入库后只读、不再读取
-    records/      # 格式化数据：每条记录一个文件 + index.csv 总索引 + 合并阅读版
-    analysis/     # 阶段二报告；targeted/ 放定向分析
-    present/      # 阶段三展示：每个展示单元（main、T<NN>）一个文件夹
-    verify/       # 待核对事项：发现的问题单独登记，提醒用户核对
-    work/         # 临时文件，不进版本库，封存时清空（只留编号遮盖清单）
+  roster.md        list of people: number, name, progress
+  p001/
+    README.md      start here: where things are, how to reply
+    catalog.json   quick index for the assistant
+    profile.md     background
+    inbox/         drop new files here
+    source/        originals, sealed read-only
+    records/       one file per record, index, page maps
+    analysis/      two reports; targeted/ for single questions
+    present/       pages, PDFs …
+    verify/        items for you to check
 ```
 
-## 贯穿所有阶段的规则
+## Documents
 
-1. **源文件封存。** 源文件入库时按规范改名、设为只读，提取和核对完就封存，以后不再读取。分析、报告、网页、给新文件去重，都只用 `records/`。发现疑点需要回看原件时，先问用户，再按索引只看那几页。见 [intake.md](intake.md) 的"源文件封存规则"。
-2. **医学内容必须真实、完整。** 用药史、化验、影像、就诊、手术、过敏和背景资料原样保留，不删减、不概括、不四舍五入，翻译时也一样。资料越真实，用户越能拿结论和医生准确沟通，帮助及时、准确地治疗。
-3. **每个结论都能追溯。** 每条记录标明出自哪个源文件第几页；阶段二报告和阶段三的展示里，每个判断都用记录编号（`R0001`）标明依据，外部来源附链接。
-4. **统一命名。** 源文件、记录文件、编号、类型和专科代号都按 [naming.md](naming.md)。
-5. **对外先问。** 上传或发布到任何外部服务（版本库远程、网页托管等）之前，说明发到哪里、谁能看到，等用户同意。网页搜索和术语查询只用医学术语，不需要带姓名。
-6. **先读索引，只取要用的。** 处理一个人的任何事情，先读他文件夹里的 `catalog.json`，再按它只打开要用的文件和行号范围，不把整个文件夹或整份报告读进上下文；上下文留给和用户交流、做分析。改了 `analysis/`、`verify/`、`present/` 或 `records/` 之后重新生成它。
-7. **告诉用户东西在哪。** 每个人的文件夹根目录放一份 `README.md`（模板 [templates/patient-readme.md](templates/patient-readme.md)），写完整路径、想看什么打开哪个文件、核对完怎么回复；新建文件夹、有了新输出或新的待核对事项时同步更新。回复里提到用户要看的文件，写完整路径。
-8. **发现问题就登记、提醒核对。** 任何阶段发现矛盾、可疑数值或数据偏移，都在 `verify/` 单独登记一条，主动提醒用户，并写清怎么一步步核对。见 [verify.md](verify.md)。
-9. **不代替医生。** 给的是参考意见和可以拿去和医生讨论的问题，不是诊断，也不改动正在进行的治疗。
+The workflow documents are written in Chinese; the assistant replies in your language,
+and stage 1 records are in English by default.
 
-## 模板
+| File | For |
+| --- | --- |
+| [SKILL.md](SKILL.md) | Entry point: what to check first, which document to read for each task |
+| [overview.md](overview.md) | The stages, the folder layout and the rules every stage follows |
+| [intake.md](intake.md) · [stage1-convert.md](stage1-convert.md) | New person, new files, conversion |
+| [stage2-analyze.md](stage2-analyze.md) · [stage2-targeted.md](stage2-targeted.md) | Full analysis, single questions |
+| [stage3-present.md](stage3-present.md) | Display rules and output steps; [a sample page](templates/site/README.md) |
+| [verify.md](verify.md) | The to-check list |
+| [naming.md](naming.md) | Folder tree, file names, numbering |
+| [tools/](tools/) | `check_records.py`, `calc_labs.py`, `build_catalog.py` |
 
-- [templates/roster.md](templates/roster.md)：病人总表
-- [templates/profile.md](templates/profile.md)：个人基本资料和背景
-- [templates/sources.md](templates/sources.md)：来源登记表
-- [templates/record.md](templates/record.md)：记录文件和合并阅读版的格式
-- [templates/report.md](templates/report.md)：阶段二报告格式（两个版本）
-- [templates/patient-readme.md](templates/patient-readme.md)：每个人文件夹的入口说明（给用户看）
-- [templates/verify.md](templates/verify.md)：一条待核对事项；[templates/verify-index.md](templates/verify-index.md)：待核对清单
-- [templates/site/](templates/site/)：阶段三的一个样板网页，示范一种展示效果，不是默认，也不强制使用；用法和数据格式见它自己的 README.md
+## License
 
-## 工具
+[Apache License 2.0](LICENSE). The license does not grant use of the Kori name or logo.
+The biological-variation values in `references/biovar-ricos2014.csv` remain the work of
+their authors (Ricós et al.); see [NOTICE](NOTICE).
 
-每一步都由模型直接读、直接写，不依赖针对某种文件格式或某个病人的脚本。只有三个通用脚本，都只处理我们自己的统一格式：
+Kori produces reference material to discuss with a doctor. It is not a diagnosis and
+does not replace medical advice.
 
-- [tools/check_records.py](tools/check_records.py)：只读 `records/`，机械地再查一遍记录、索引、页面去处表是否一致完整（阶段一第 8 步）。不生成、不修改任何文件。
-- [tools/build_catalog.py](tools/build_catalog.py)：生成每个人的 `catalog.json` 快速索引（文件说明、表格行数和列名、文档各节行号、待核对事项）。不收一级标题（可能带姓名），不收 `source/` 原件、`work/`、`inbox/`。
-- [tools/calc_labs.py](tools/calc_labs.py)：阶段二的公式计算。只读模型整理好的 `analysis/tables/` 表格，算出衍生指标（eGFR、FIB-4 等）和化验趋势（斜率、RCV），保证同样的输入每次算出同样的数字。
-
-## 模型和算力
-
-流程不指定用哪个模型、什么推理强度。模型会更新换代，每一步用什么由调用时的实际环境决定：调用者能用哪些模型、子代理，就按任务的难度分配（例如独立复核交给另一个代理）。文档里不写具体的模型名。
-
-## 参考资料
-
-- [references/ai-diagnosis-methods.md](references/ai-diagnosis-methods.md)：AI 找出疑难病、罕见病和早期风险的方法，以及本流程借鉴了哪些
-- [references/analysis-checklists.md](references/analysis-checklists.md)：阶段二的核对清单：衍生指标、模式库、用药审查、发现清单、独立复核
-- [references/biovar-ricos2014.csv](references/biovar-ricos2014.csv)：常用化验项目的个体内生物学变异（CVi，Ricós 2014 表），用来算 RCV；项目代号和计算脚本一致
-  - **出处和版权：** 数值摘自 Ricós C 等整理的生物学变异数据库 2014 年版（Desirable biological variation database specifications，发布在 [Westgard 网站](https://www.westgard.com/clia-and-quality-regulation-requirements/quality-requirements/biodatabase1.html)；数据库的方法见 Ricós C et al. Current databases on biological variation: pros, cons and progress. Scand J Clin Lab Invest 1999;59:491–500）。数值的版权归原作者，这里只摘了算 RCV 常用的几十项，每行都注明出处。
-  - 这份表是备选：较新的数值先查 [EFLM 生物学变异数据库](https://biologicalvariation.eu/)（见 stage2-analyze.md 第 3 步），查到的写进这个人的 `analysis/tables/biovar.csv`，并在 `source` 列写明。
-
-## 许可证
-
-Apache License 2.0，全文见 [LICENSE](LICENSE)，版权和第三方数据说明见 [NOTICE](NOTICE)。许可证不授予使用 "Kori" 名称和 logo 的权利。`references/biovar-ricos2014.csv` 里的数值不在这个许可证范围内，版权归原作者（见下面"参考资料"）。
+Questions and feedback: [feedback@findkori.com](mailto:feedback@findkori.com) ·
+[findkori.com](https://findkori.com)

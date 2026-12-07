@@ -18,7 +18,7 @@ description: Organize a person's or a family's real medical records end to end. 
 
 | 要做的事 | 读 |
 |---|---|
-| 了解整体流程和规则 | [README.md](README.md)（"贯穿所有阶段的规则"每次都要守） |
+| 了解整体流程和规则 | [overview.md](overview.md)（"贯穿所有阶段的规则"每次都要守） |
 | 文件夹结构、命名、编号 | [naming.md](naming.md) |
 | 第一次整理，或有新文件 | [intake.md](intake.md)，然后 [stage1-convert.md](stage1-convert.md) |
 | 做全面分析 | [stage2-analyze.md](stage2-analyze.md)、[references/analysis-checklists.md](references/analysis-checklists.md) |
@@ -26,7 +26,7 @@ description: Organize a person's or a family's real medical records end to end. 
 | 发现矛盾、可疑数值、数据偏移（任何阶段） | [verify.md](verify.md) |
 | 调用者要展示（网页、PDF 或别的） | [stage3-present.md](stage3-present.md)；样板网页见 [templates/site/README.md](templates/site/README.md)，不是默认 |
 
-## 最要紧的几条（全文见 README.md）
+## 最要紧的几条（全文见 overview.md）
 
 - 用真实资料，医学内容不删减、不概括；每个判断都能追回记录编号和原件页码。
 - 源文件入库后封存，以后只用 `records/`；要回看原件，先问用户。

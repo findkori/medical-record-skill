@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 
 const NAME = "medical-record";
 const MARKER = ".skill-install.json";
-const SKIP = new Set(["bin", "package.json", "package-lock.json", "node_modules", ".git", ".gitignore", ".gitattributes", ".github", "__pycache__", MARKER]);
+const SKIP = new Set(["bin", "package.json", "package-lock.json", "node_modules", ".git", ".gitignore", ".gitattributes", ".github", "__pycache__", "docs", "README.zh-CN.md", MARKER]);
 const pkgRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function arg(name) {

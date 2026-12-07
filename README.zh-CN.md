@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/python-3-3776ab" alt="Python 3">
 </p>
 
-<p align="center"><a href="https://findkori.com/#demo"><img src="docs/media/demo-overview.png" width="760" alt="一位虚构病人的报告：一句话总结、三项关键化验变化、带记录编号的要点"></a></p>
+<p align="center"><a href="https://findkori.com/#demo"><img src="docs/media/overview-zh.png" width="760" alt="一位虚构病人的报告：一句话总结、三项关键化验变化、带记录编号的要点"></a></p>
 <p align="center"><sub>一位<b>虚构</b>病人的报告，来自<a href="https://findkori.com/#demo">在线演示</a>。每一条要点都能追回记录编号。</sub></p>
 
 Kori 让你的 AI 助手按一套固定流程处理真实病历：扫描件、照片、PDF、医院导出的文件，什么语言都行。助手先把它们**转化**成一次就诊或一份结果一条的记录，再**分析**成两份报告——一份给本人和家属看，用日常的话写；一份给医生看——需要时再**展示**成网页、PDF，或者你要的别的形式。
@@ -27,7 +27,7 @@ Kori 让你的 AI 助手按一套固定流程处理真实病历：扫描件、�
 
 每个阶段只用上一个阶段的输出。后面发现前面有遗漏或错误，就回到那个阶段修正，再往下重新生成。
 
-<p align="center"><img src="docs/media/flow.png" width="720" alt="三个阶段的输入和输出，以及入库、定向分析和待核对清单"></p>
+<p align="center"><img src="docs/media/flow-zh.png" width="720" alt="三个阶段的输入和输出，以及入库、定向分析和待核对清单"></p>
 
 | 阶段 | 输入 | 输出 |
 | --- | --- | --- |
@@ -41,13 +41,13 @@ Kori 让你的 AI 助手按一套固定流程处理真实病历：扫描件、�
 
 化验按趋势看，每家实验室单独看。两次结果的差别要超过这项化验正常的生理波动（参考变化值 RCV）才算真的变了；一直在正常范围内、但多年朝一个方向走的，也会单独列出来。计算由一个小脚本完成，同样的输入每次算出同样的数字。
 
-<p align="center"><img src="docs/media/demo-trends.png" width="720" alt="eGFR 三年从 80 降到 48，标出正常范围和分期界线"></p>
+<p align="center"><img src="docs/media/trends-zh.png" width="720" alt="eGFR 三年从 80 降到 48，标出正常范围和分期界线"></p>
 
 ## 发现问题就登记，不藏在脚注里
 
 两份记录说法不同、某个数值看着不对、实验室换了方法……助手会在这个人的 `verify/`文件夹里单独登记一条：两种说法并列、各自的出处、为什么要紧、报告暂时怎么处理，再按从易到难写好你可以照着做的核对步骤。报告里依赖这条的内容都标"未确认"。
 
-<p align="center"><img src="docs/media/demo-verify.png" width="720" alt="待核对事项 V01：同一天两份血钾 5.9 和 4.6，并列出处、为什么要紧、怎么核对"></p>
+<p align="center"><img src="docs/media/verify-zh.png" width="720" alt="待核对事项 V01：同一天两份血钾 5.9 和 4.6，并列出处、为什么要紧、怎么核对"></p>
 
 ## 每一步都能核对
 
@@ -60,7 +60,7 @@ Kori 让你的 AI 助手按一套固定流程处理真实病历：扫描件、�
 
 ## 46 秒看完整个流程
 
-<p align="center"><a href="https://findkori.com/#video"><img src="docs/media/video-poster.jpg" width="640" alt="宣传视频：46 秒看完整个流程"></a></p>
+<p align="center"><a href="https://findkori.com/#video"><img src="docs/media/video-poster-zh.png" width="640" alt="宣传视频：46 秒看完整个流程"></a></p>
 <p align="center"><sub><a href="https://findkori.com/#video">在 findkori.com 上看视频</a></sub></p>
 
 ## 安装

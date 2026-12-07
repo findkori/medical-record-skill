@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/python-3-3776ab" alt="Python 3">
 </p>
 
-<p align="center"><a href="https://findkori.com/#demo"><img src="docs/media/demo-overview.png" width="760" alt="A report produced by the skill for a fictional patient: one-line summary, three key lab changes, and key points with record numbers"></a></p>
+<p align="center"><a href="https://findkori.com/#demo"><img src="docs/media/overview-en.png" width="760" alt="A report produced by the skill for a fictional patient: one-line summary, three key lab changes, and key points with record numbers"></a></p>
 <p align="center"><sub>A report for a <b>fictional</b> patient, from the <a href="https://findkori.com/#demo">live demo</a>. Every point links back to a record number.</sub></p>
 
 Kori gives your AI assistant one fixed way to handle real medical records: scans,
@@ -35,7 +35,7 @@ doctor; it is not a diagnosis.
 Each stage uses only the output of the one before it. When a later stage finds a gap
 or an error, the assistant goes back, fixes it there, and regenerates what follows.
 
-<p align="center"><img src="docs/media/flow.png" width="720" alt="The three stages with their inputs and outputs, plus intake, targeted analysis and the to-check list"></p>
+<p align="center"><img src="docs/media/flow-en.png" width="720" alt="The three stages with their inputs and outputs, plus intake, targeted analysis and the to-check list"></p>
 
 | Stage | In | Out |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ it is larger than the test's normal biological variation (the reference change v
 and a slow drift that stays inside the normal range is still reported. The arithmetic
 is done by a small script, so the same input always gives the same numbers.
 
-<p align="center"><img src="docs/media/demo-trends.png" width="720" alt="eGFR falling from 80 to 48 over three years, with the normal band and thresholds"></p>
+<p align="center"><img src="docs/media/trends-en.png" width="720" alt="eGFR falling from 80 to 48 over three years, with the normal band and thresholds"></p>
 
 ## Problems go on a list, not into a footnote
 
@@ -65,7 +65,7 @@ by side with their sources, why it matters, how the report treats it for now, an
 steps you can follow to check it — easiest first. Anything in the report that depends
 on an open item is marked *unconfirmed*.
 
-<p align="center"><img src="docs/media/demo-verify.png" width="720" alt="To-check item V01: two potassium results on the same day, 5.9 and 4.6, with sources, why it matters and how to check"></p>
+<p align="center"><img src="docs/media/verify-en.png" width="720" alt="To-check item V01: two potassium results on the same day, 5.9 and 4.6, with sources, why it matters and how to check"></p>
 
 ## Built to be checked
 
@@ -84,7 +84,7 @@ on an open item is marked *unconfirmed*.
 
 ## See it in 46 seconds
 
-<p align="center"><a href="https://findkori.com/#video"><img src="docs/media/video-poster.jpg" width="640" alt="Promo video: the whole workflow in 46 seconds"></a></p>
+<p align="center"><a href="https://findkori.com/#video"><img src="docs/media/video-poster-en.png" width="640" alt="Promo video: the whole workflow in 46 seconds"></a></p>
 <p align="center"><sub><a href="https://findkori.com/#video">Watch the video on findkori.com</a></sub></p>
 
 ## Install

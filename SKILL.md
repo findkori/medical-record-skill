@@ -1,5 +1,6 @@
 ---
 name: medical-record
+license: Apache-2.0
 description: Organize a person's or a family's real medical records end to end. Archive and convert source documents (PDFs, scans, photos, exports, any language) into traceable structured records; analyze them into a plain-language report and a clinician report (lab trends, derived indices, differential and rare-disease checks, treatment options); answer targeted questions; register contradictions and suspicious values for the user to check; and, only when asked, present the results in whatever form the caller chooses. Use when the user wants to sort, digitize, review, analyze or present medical records, lab results or a medical history, add new medical files, or ask a question about a person whose records are kept this way.
 ---
 

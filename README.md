@@ -90,3 +90,7 @@ patients/
 - [references/biovar-ricos2014.csv](references/biovar-ricos2014.csv)：常用化验项目的个体内生物学变异（CVi，Ricós 2014 表），用来算 RCV；项目代号和计算脚本一致
   - **出处和版权：** 数值摘自 Ricós C 等整理的生物学变异数据库 2014 年版（Desirable biological variation database specifications，发布在 [Westgard 网站](https://www.westgard.com/clia-and-quality-regulation-requirements/quality-requirements/biodatabase1.html)；数据库的方法见 Ricós C et al. Current databases on biological variation: pros, cons and progress. Scand J Clin Lab Invest 1999;59:491–500）。数值的版权归原作者，这里只摘了算 RCV 常用的几十项，每行都注明出处。
   - 这份表是备选：较新的数值先查 [EFLM 生物学变异数据库](https://biologicalvariation.eu/)（见 stage2-analyze.md 第 3 步），查到的写进这个人的 `analysis/tables/biovar.csv`，并在 `source` 列写明。
+
+## 许可证
+
+Apache License 2.0，全文见 [LICENSE](LICENSE)，版权和第三方数据说明见 [NOTICE](NOTICE)。许可证不授予使用 "Kori" 名称和 logo 的权利。`references/biovar-ricos2014.csv` 里的数值不在这个许可证范围内，版权归原作者（见下面"参考资料"）。

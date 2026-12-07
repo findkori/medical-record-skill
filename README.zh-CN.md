@@ -84,6 +84,11 @@ npx -y github:findkori/medical-record-skill
 
 安装器只替换或删除自己装的东西；目标位置已有别的文件夹时会停下，加 `--force` 才替换。
 
+**其他安装方式**
+
+- 作为 Claude Code 插件：先运行 `/plugin marketplace add findkori/medical-record-skill`，再运行 `/plugin install medical-record@findkori`。以后用 `/plugin marketplace update findkori` 更新。
+- 用 [skills 命令行工具](https://github.com/vercel-labs/skills)（也支持别的 AI 助手）：`npx skills add findkori/medical-record-skill`，加 `-g` 装给所有项目。
+
 ## 怎么用
 
 像平常一样对助手说话。它先弄清楚资料放在哪、这个人做到哪一步、你的项目有什么设置，再按任务只读需要的那份说明。
@@ -115,22 +120,22 @@ patients/
 
 ## 文档
 
-流程文档用中文写；助手用你的语言回复，阶段一的记录默认用英文。
+安装时只装 [`skills/medical-record/`](skills/medical-record/) 这一个文件夹；这个页面、图片和安装器留在 GitHub 上。流程文档用中文写；助手用你的语言回复，阶段一的记录默认用英文。
 
 | 文件 | 内容 |
 | --- | --- |
-| [SKILL.md](SKILL.md) | 入口：先弄清什么，每种任务读哪份 |
-| [overview.md](overview.md) | 三个阶段、文件夹结构、贯穿所有阶段的规则 |
-| [intake.md](intake.md) · [stage1-convert.md](stage1-convert.md) | 新的人、新文件、转化 |
-| [stage2-analyze.md](stage2-analyze.md) · [stage2-targeted.md](stage2-targeted.md) | 全面分析、定向分析 |
-| [stage3-present.md](stage3-present.md) | 显示规则和输出步骤；[样板网页](templates/site/README.md) |
-| [verify.md](verify.md) | 待核对清单 |
-| [naming.md](naming.md) | 文件夹树、文件名、编号 |
-| [tools/](tools/) | `check_records.py`、`calc_labs.py`、`build_catalog.py` |
+| [SKILL.md](skills/medical-record/SKILL.md) | 入口：先弄清什么，每种任务读哪份 |
+| [overview.md](skills/medical-record/overview.md) | 三个阶段、文件夹结构、贯穿所有阶段的规则 |
+| [intake.md](skills/medical-record/intake.md) · [stage1-convert.md](skills/medical-record/stage1-convert.md) | 新的人、新文件、转化 |
+| [stage2-analyze.md](skills/medical-record/stage2-analyze.md) · [stage2-targeted.md](skills/medical-record/stage2-targeted.md) | 全面分析、定向分析 |
+| [stage3-present.md](skills/medical-record/stage3-present.md) | 显示规则和输出步骤；[样板网页](skills/medical-record/templates/site/README.md) |
+| [verify.md](skills/medical-record/verify.md) | 待核对清单 |
+| [naming.md](skills/medical-record/naming.md) | 文件夹树、文件名、编号 |
+| [tools/](skills/medical-record/tools/) | `check_records.py`、`calc_labs.py`、`build_catalog.py` |
 
 ## 许可证
 
-[Apache License 2.0](LICENSE)。许可证不授予使用 Kori 名称和 logo 的权利。`references/biovar-ricos2014.csv` 里的生物学变异数值版权归原作者（Ricós 等），见 [NOTICE](NOTICE)。
+[Apache License 2.0](LICENSE)。许可证不授予使用 Kori 名称和 logo 的权利。`skills/medical-record/references/biovar-ricos2014.csv` 里的生物学变异数值版权归原作者（Ricós 等），见 [NOTICE](NOTICE)。
 
 Kori 给的是和医生沟通用的参考材料，不是诊断，不能代替医生的意见。
 

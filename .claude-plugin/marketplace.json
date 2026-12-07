@@ -1,0 +1,22 @@
+{
+  "name": "findkori",
+  "description": "Kori: agent skills for organizing real medical records",
+  "owner": { "name": "Kori", "url": "https://findkori.com" },
+  "plugins": [
+    {
+      "name": "medical-record",
+      "displayName": "Kori: medical records",
+      "source": "./skills/medical-record",
+      "strict": false,
+      "version": "0.2.0",
+      "description": "Turn a family's real medical records, lab results and scans into traceable records, plain-language and clinician reports, and a to-check list.",
+      "author": { "name": "The Kori Authors", "url": "https://findkori.com" },
+      "homepage": "https://findkori.com",
+      "repository": "https://github.com/findkori/medical-record-skill",
+      "license": "Apache-2.0",
+      "keywords": ["medical-records", "health", "lab-results", "personal-health-records", "ocr", "reports"],
+      "category": "health",
+      "tags": ["medical-records", "health", "lab-results", "personal-health-records"]
+    }
+  ]
+}

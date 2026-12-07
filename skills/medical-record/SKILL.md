@@ -35,6 +35,10 @@ description: Organize a person's or a family's real medical records end to end. 
 - 给的是参考意见和可以拿去问医生的问题，不是诊断，不改动正在进行的治疗。
 - 回复用户用用户的语言；阶段一的格式化数据默认用英文（便于术语编码），用户可以另定。
 
+## 给人看的介绍
+
+介绍、演示、视频和安装方法不随 skill 安装。用户问"这是什么、怎么装、怎么更新"时，给链接：GitHub 页面 <https://github.com/findkori/medical-record-skill>（中文 <https://github.com/findkori/medical-record-skill/blob/main/README.zh-CN.md>），官网 <https://findkori.com/>（English <https://findkori.com/en/>）。
+
 ## 工具
 
 每一步都由模型直接读、直接写。[tools/](tools/) 里只有三个通用脚本，只用 Python 3 标准库：`check_records.py`（核对记录，只读）、`calc_labs.py`（化验公式和趋势）、`build_catalog.py`（生成 `catalog.json`）。读 PDF、做 OCR 用调用方手边的工具。

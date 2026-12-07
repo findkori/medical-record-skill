@@ -1,6 +1,6 @@
 # 流程总览：归档、分析与展示
 
-这是给助手（agent）读的流程总览：三个阶段、文件夹结构、贯穿所有阶段的规则、模板、工具和参考资料。入口是 [SKILL.md](SKILL.md)；给人看的介绍和安装方法见 [README.md](README.md)（英文）和 [README.zh-CN.md](README.zh-CN.md)（中文）。
+这是给助手（agent）读的流程总览：三个阶段、文件夹结构、贯穿所有阶段的规则、模板、工具和参考资料。入口是 [SKILL.md](SKILL.md)；给人看的介绍、演示和安装方法不随 skill 安装，在网上：[GitHub 页面](https://github.com/findkori/medical-record-skill)（[中文](https://github.com/findkori/medical-record-skill/blob/main/README.zh-CN.md)）、[官网](https://findkori.com/)（[English](https://findkori.com/en/)）。
 
 这个文件夹是通用流程，不含任何个人信息。本机的具体设置（路径、已装工具、会话规则、版本库）写在调用方项目自己的设置文件里。
 

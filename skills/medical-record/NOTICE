@@ -1,0 +1,22 @@
+Kori medical-record skill
+Copyright 2026 The Kori Authors (https://github.com/findkori)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+The license does not grant permission to use the name "Kori" or its logo,
+except as required for describing the origin of the work (section 6).
+
+Third-party data
+----------------
+references/biovar-ricos2014.csv holds within-subject biological variation
+values (CVi) taken from: Ricós C et al. Desirable biological variation
+database specifications, 2014 update, published on the Westgard website
+(https://www.westgard.com/clia-and-quality-regulation-requirements/quality-requirements/biodatabase1.html).
+Method: Ricós C et al. Current databases on biological variation: pros,
+cons and progress. Scand J Clin Lab Invest 1999;59:491-500.
+These values remain the work of their authors and are not covered by the
+Apache License; each row names its source.
+
+Medical disclaimer
+------------------
+This skill produces reference material for discussion with a doctor. It is
+not a diagnosis and does not replace medical advice.

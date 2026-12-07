@@ -17,8 +17,10 @@ import { fileURLToPath } from "node:url";
 
 const NAME = "medical-record";
 const MARKER = ".skill-install.json";
-const SKIP = new Set(["bin", "package.json", "package-lock.json", "node_modules", ".git", ".gitignore", ".gitattributes", ".github", "__pycache__", "docs", "README.zh-CN.md", MARKER]);
+// Only the skill folder is installed; the repository root (README, docs, installer) stays on GitHub.
+const SKIP = new Set(["node_modules", ".git", "__pycache__", MARKER]);
 const pkgRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const skillRoot = path.join(pkgRoot, "skills", "medical-record");
 
 function arg(name) {
   const i = process.argv.indexOf(name);
@@ -90,8 +92,10 @@ fs.mkdirSync(skillsDir, { recursive: true });
 const linkSrc = arg("--link");
 
 if (linkSrc) {
-  const src = path.resolve(linkSrc);
-  if (!fs.existsSync(path.join(src, "SKILL.md"))) fail(`${src} has no SKILL.md; point --link at the skill folder itself`);
+  let src = path.resolve(linkSrc);
+  // Accept either the skill folder itself or a copy of the whole repository.
+  if (!fs.existsSync(path.join(src, "SKILL.md")) && fs.existsSync(path.join(src, "skills", "medical-record", "SKILL.md"))) src = path.join(src, "skills", "medical-record");
+  if (!fs.existsSync(path.join(src, "SKILL.md"))) fail(`${src} has no SKILL.md; point --link at the skill folder (skills/medical-record) or the repository`);
   removeExisting(s);
   // A directory junction on Windows needs no administrator rights; elsewhere a normal symlink.
   fs.symlinkSync(src, target, process.platform === "win32" ? "junction" : "dir");
@@ -99,11 +103,11 @@ if (linkSrc) {
   process.exit(0);
 }
 
-if (!fs.existsSync(path.join(pkgRoot, "SKILL.md"))) fail(`no SKILL.md in ${pkgRoot}`);
+if (!fs.existsSync(path.join(skillRoot, "SKILL.md"))) fail(`no SKILL.md in ${skillRoot}`);
 // Copy into a temporary folder first, then swap, so a failed copy never leaves a half-installed skill.
 const tmp = `${target}.tmp-${process.pid}`;
 fs.rmSync(tmp, { recursive: true, force: true });
-fs.cpSync(pkgRoot, tmp, { recursive: true, filter: (p) => !SKIP.has(path.relative(pkgRoot, p).split(path.sep)[0]) });
+fs.cpSync(skillRoot, tmp, { recursive: true, filter: (p) => !SKIP.has(path.relative(skillRoot, p).split(path.sep)[0]) });
 fs.writeFileSync(path.join(tmp, MARKER), JSON.stringify({ name: NAME, version: version(), installed: new Date().toISOString() }, null, 1) + "\n");
 removeExisting(s);
 fs.renameSync(tmp, target);

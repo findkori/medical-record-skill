@@ -3,8 +3,8 @@
 <p align="center">An agent skill that turns a family's real medical records<br>into organized, traceable records and reports you can read.</p>
 <p align="center">
   <a href="README.zh-CN.md">中文说明</a> ·
-  <a href="https://findkori.com">Website</a> ·
-  <a href="https://findkori.com/#demo">Live demo</a> ·
+  <a href="https://findkori.com/en/">Website</a> ·
+  <a href="https://findkori.com/en/#demo">Live demo</a> ·
   <a href="#install">Install</a>
 </p>
 <p align="center">
@@ -14,8 +14,8 @@
   <img src="https://img.shields.io/badge/python-3-3776ab" alt="Python 3">
 </p>
 
-<p align="center"><a href="https://findkori.com/#demo"><img src="docs/media/overview-en.png" width="760" alt="A report produced by the skill for a fictional patient: one-line summary, three key lab changes, and key points with record numbers"></a></p>
-<p align="center"><sub>A report for a <b>fictional</b> patient, from the <a href="https://findkori.com/#demo">live demo</a>. Every point links back to a record number.</sub></p>
+<p align="center"><a href="https://findkori.com/en/#demo"><img src="docs/media/overview-en.png" width="760" alt="A report produced by the skill for a fictional patient: one-line summary, three key lab changes, and key points with record numbers"></a></p>
+<p align="center"><sub>A report for a <b>fictional</b> patient, from the <a href="https://findkori.com/en/#demo">live demo</a>. Every point links back to a record number.</sub></p>
 
 Kori gives your AI assistant one fixed way to handle real medical records: scans,
 photos, PDFs and hospital exports, in any language. The assistant **converts** them
@@ -84,8 +84,8 @@ on an open item is marked *unconfirmed*.
 
 ## See it in 46 seconds
 
-<p align="center"><a href="https://findkori.com/#video"><img src="docs/media/video-poster-en.png" width="640" alt="Promo video: the whole workflow in 46 seconds"></a></p>
-<p align="center"><sub><a href="https://findkori.com/#video">Watch the video on findkori.com</a></sub></p>
+<p align="center"><a href="https://findkori.com/en/#video"><img src="docs/media/video-poster-en.png" width="640" alt="Promo video: the whole workflow in 46 seconds"></a></p>
+<p align="center"><sub><a href="https://findkori.com/en/#video">Watch the video on findkori.com</a></sub></p>
 
 ## Install
 
@@ -111,6 +111,13 @@ This installs the skill to `~/.claude/skills/medical-record`, where
 
 The installer only replaces or removes what it installed itself; if another folder is
 already at the target it stops, unless you add `--force`.
+
+**Other ways to install**
+
+- As a Claude Code plugin: run `/plugin marketplace add findkori/medical-record-skill`,
+  then `/plugin install medical-record@findkori`. Update it with `/plugin marketplace update findkori`.
+- With the [skills CLI](https://github.com/vercel-labs/skills), which also works for
+  other agents: `npx skills add findkori/medical-record-skill` (add `-g` for all projects).
 
 ## Use
 
@@ -145,28 +152,30 @@ patients/
 
 ## Documents
 
-The workflow documents are written in Chinese; the assistant replies in your language,
-and stage 1 records are in English by default.
+Everything that gets installed is in [`skills/medical-record/`](skills/medical-record/);
+this page, the images and the installer stay here on GitHub. The workflow documents are
+written in Chinese; the assistant replies in your language, and stage 1 records are in
+English by default.
 
 | File | For |
 | --- | --- |
-| [SKILL.md](SKILL.md) | Entry point: what to check first, which document to read for each task |
-| [overview.md](overview.md) | The stages, the folder layout and the rules every stage follows |
-| [intake.md](intake.md) · [stage1-convert.md](stage1-convert.md) | New person, new files, conversion |
-| [stage2-analyze.md](stage2-analyze.md) · [stage2-targeted.md](stage2-targeted.md) | Full analysis, single questions |
-| [stage3-present.md](stage3-present.md) | Display rules and output steps; [a sample page](templates/site/README.md) |
-| [verify.md](verify.md) | The to-check list |
-| [naming.md](naming.md) | Folder tree, file names, numbering |
-| [tools/](tools/) | `check_records.py`, `calc_labs.py`, `build_catalog.py` |
+| [SKILL.md](skills/medical-record/SKILL.md) | Entry point: what to check first, which document to read for each task |
+| [overview.md](skills/medical-record/overview.md) | The stages, the folder layout and the rules every stage follows |
+| [intake.md](skills/medical-record/intake.md) · [stage1-convert.md](skills/medical-record/stage1-convert.md) | New person, new files, conversion |
+| [stage2-analyze.md](skills/medical-record/stage2-analyze.md) · [stage2-targeted.md](skills/medical-record/stage2-targeted.md) | Full analysis, single questions |
+| [stage3-present.md](skills/medical-record/stage3-present.md) | Display rules and output steps; [a sample page](skills/medical-record/templates/site/README.md) |
+| [verify.md](skills/medical-record/verify.md) | The to-check list |
+| [naming.md](skills/medical-record/naming.md) | Folder tree, file names, numbering |
+| [tools/](skills/medical-record/tools/) | `check_records.py`, `calc_labs.py`, `build_catalog.py` |
 
 ## License
 
 [Apache License 2.0](LICENSE). The license does not grant use of the Kori name or logo.
-The biological-variation values in `references/biovar-ricos2014.csv` remain the work of
+The biological-variation values in `skills/medical-record/references/biovar-ricos2014.csv` remain the work of
 their authors (Ricós et al.); see [NOTICE](NOTICE).
 
 Kori produces reference material to discuss with a doctor. It is not a diagnosis and
 does not replace medical advice.
 
 Questions and feedback: [feedback@findkori.com](mailto:feedback@findkori.com) ·
-[findkori.com](https://findkori.com)
+[findkori.com](https://findkori.com/en/)

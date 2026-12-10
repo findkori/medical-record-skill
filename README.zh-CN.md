@@ -60,7 +60,7 @@ Kori 让你的 AI 助手按一套固定流程处理真实病历：扫描件、�
 
 ## 一分钟看完整个流程
 
-<p align="center"><a href="https://findkori.com/#video"><img src="docs/media/video-poster-zh.png" width="640" alt="宣传视频：一分钟看完整个流程"></a></p>
+<p align="center"><a href="https://findkori.com/#video"><img src="docs/media/promo-poster-zh.png" width="640" alt="宣传视频：一分钟看完整个流程"></a></p>
 <p align="center"><sub><a href="https://findkori.com/#video">在 findkori.com 上看视频</a></sub></p>
 
 ## 安装

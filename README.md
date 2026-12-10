@@ -84,7 +84,7 @@ on an open item is marked *unconfirmed*.
 
 ## The whole workflow in under a minute
 
-<p align="center"><a href="https://findkori.com/en/#video"><img src="docs/media/video-poster-en.png" width="640" alt="Promo video: the whole workflow in under a minute"></a></p>
+<p align="center"><a href="https://findkori.com/en/#video"><img src="docs/media/promo-poster-en.png" width="640" alt="Promo video: the whole workflow in under a minute"></a></p>
 <p align="center"><sub><a href="https://findkori.com/en/#video">Watch the video on findkori.com</a></sub></p>
 
 ## Install

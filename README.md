@@ -82,9 +82,9 @@ on an open item is marked *unconfirmed*.
 - **Not your doctor.** The output is reference material and questions to bring to an
   appointment. It never changes a treatment.
 
-## See it in 46 seconds
+## The whole workflow in under a minute
 
-<p align="center"><a href="https://findkori.com/en/#video"><img src="docs/media/video-poster-en.png" width="640" alt="Promo video: the whole workflow in 46 seconds"></a></p>
+<p align="center"><a href="https://findkori.com/en/#video"><img src="docs/media/video-poster-en.png" width="640" alt="Promo video: the whole workflow in under a minute"></a></p>
 <p align="center"><sub><a href="https://findkori.com/en/#video">Watch the video on findkori.com</a></sub></p>
 
 ## Install

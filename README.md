@@ -100,11 +100,23 @@ npx -y github:findkori/medical-record-skill
 This installs the skill to `~/.claude/skills/medical-record`, where
 [Claude Code](https://claude.com/claude-code) finds it. Start a new session to load it.
 
+For another AI assistant, name it with `--agent`; each one reads skills from its own folder:
+
+```bash
+npx -y github:findkori/medical-record-skill --agent codex      # Codex (~/.agents/skills)
+npx -y github:findkori/medical-record-skill --agent detected   # every assistant found on this computer
+```
+
+`--agent` accepts `claude`, `codex`, `gemini`, `cursor`, `copilot`, `opencode`, `windsurf`,
+`qwen`, `trae`, `kimi`, `agents` (the shared `~/.agents/skills` folder) and `detected`;
+separate several with commas. For an assistant not on this list, use the skills CLI below.
+
 | Command | What it does |
 | --- | --- |
 | *the same command again* | Update to the latest version |
+| `… --agent <name>` | Install for another assistant (see above) |
 | `… --link <folder>` | Hot deploy: link the skill folder to a local copy, so every edit is live at once |
-| `… --project` | Install into `.claude/skills/` of the current project instead |
+| `… --project` | Install into the current project (e.g. `.claude/skills/`) instead of your home folder |
 | `… --dir <skills folder>` | Install into another skills folder |
 | `… --status` | Show what is installed |
 | `… --uninstall` | Remove it |
@@ -116,8 +128,37 @@ already at the target it stops, unless you add `--force`.
 
 - As a Claude Code plugin: run `/plugin marketplace add findkori/medical-record-skill`,
   then `/plugin install medical-record@findkori`. Update it with `/plugin marketplace update findkori`.
-- With the [skills CLI](https://github.com/vercel-labs/skills), which also works for
-  other agents: `npx skills add findkori/medical-record-skill` (add `-g` for all projects).
+- With the [skills CLI](https://github.com/vercel-labs/skills), which knows about 60
+  assistants: `npx skills add findkori/medical-record-skill -g -a <assistant>` (for example
+  `-a codex`; leave out `-a` to choose from a list).
+
+### For AI assistants installing this for someone
+
+If a user pasted this page's link and asked you to install the skill:
+
+1. **Check the tools first.** Run `node --version` (needs 18 or later) and `git --version`.
+   If one is missing or too old, tell the user in one plain sentence what you will install
+   and why, then install it with the system's package manager:
+   - Windows: `winget install --id OpenJS.NodeJS.LTS -e` and `winget install --id Git.Git -e`
+   - macOS: `brew install node git` (if Homebrew is missing, use the installers from
+     [nodejs.org](https://nodejs.org/) and [git-scm.com](https://git-scm.com/))
+   - Linux: the distribution's package manager, e.g. `sudo apt install nodejs npm git`
+
+   Open a new terminal afterwards (or refresh PATH) and check again. Without a terminal at
+   all (a web chat), say that you cannot install skills and point the user to
+   [findkori.com/en/#install](https://findkori.com/en/#install).
+2. **Install it for yourself**: run `npx -y github:findkori/medical-record-skill --agent <you>`
+   with your own name from the `--agent` list above (`claude` is the default and can be left
+   out). If you are not on the list, run
+   `npx -y github:findkori/medical-record-skill --agent agents`, or use the skills CLI with
+   `-a <you>`. Example for Codex: `npx -y github:findkori/medical-record-skill --agent codex`.
+   If the skill still does not show up in a new session, your version may read another
+   folder: older Codex builds use `~/.codex/skills`, so rerun with `--dir ~/.codex/skills`.
+3. **Open a new chat.** Skills load only when a session starts. If you can start a new
+   chat/session yourself, do it and continue there; otherwise tell the user exactly how
+   (e.g. the "New chat" button, or quit and restart the command-line tool).
+4. **In the new chat, ask the user where to start**: whose records they want to organize,
+   and where the files are now. Examples of what they can say are under [Use](#use).
 
 ## Use
 

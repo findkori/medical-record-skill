@@ -73,11 +73,21 @@ npx -y github:findkori/medical-record-skill
 
 装到 `~/.claude/skills/medical-record`，[Claude Code](https://claude.com/claude-code)会在这里找到它。新开一个会话就能用。
 
+用别的 AI 助手，就用 `--agent` 指定。每个助手从自己的文件夹读 skill：
+
+```bash
+npx -y github:findkori/medical-record-skill --agent codex      # Codex（~/.agents/skills）
+npx -y github:findkori/medical-record-skill --agent detected   # 这台电脑上找到的所有助手
+```
+
+`--agent` 可以填 `claude`、`codex`、`gemini`、`cursor`、`copilot`、`opencode`、`windsurf`、`qwen`、`trae`、`kimi`、`agents`（共用的 `~/.agents/skills` 文件夹）和 `detected`，多个用逗号隔开。不在这个列表里的助手，用下面的 skills 命令行工具。
+
 | 命令 | 作用 |
 | --- | --- |
 | *再运行一次同一条命令* | 更新到最新版 |
+| `… --agent <名字>` | 装给别的助手（见上） |
 | `… --link <文件夹>` | 热部署：skills 目录链接到本地副本，改了马上生效 |
-| `… --project` | 装到当前项目的 `.claude/skills/` |
+| `… --project` | 装到当前项目里（例如 `.claude/skills/`），而不是你的用户文件夹 |
 | `… --dir <skills 文件夹>` | 装到别的 skills 文件夹 |
 | `… --status` | 看装了什么 |
 | `… --uninstall` | 卸载 |
@@ -87,7 +97,21 @@ npx -y github:findkori/medical-record-skill
 **其他安装方式**
 
 - 作为 Claude Code 插件：先运行 `/plugin marketplace add findkori/medical-record-skill`，再运行 `/plugin install medical-record@findkori`。以后用 `/plugin marketplace update findkori` 更新。
-- 用 [skills 命令行工具](https://github.com/vercel-labs/skills)（也支持别的 AI 助手）：`npx skills add findkori/medical-record-skill`，加 `-g` 装给所有项目。
+- 用 [skills 命令行工具](https://github.com/vercel-labs/skills)（认识约 60 种 AI 助手）：`npx skills add findkori/medical-record-skill -g -a <助手>`，例如 `-a codex`；不加 `-a` 会让你从列表里选。
+
+### 给帮人安装的 AI 助手
+
+如果用户把这个页面的链接发给你，让你装这个 skill：
+
+1. **先检查软件。** 运行 `node --version`（要 18 或更新）和 `git --version`。缺了或版本太旧，先用一句大白话告诉用户要装什么、为什么，再用系统的包管理器装：
+   - Windows：`winget install --id OpenJS.NodeJS.LTS -e` 和 `winget install --id Git.Git -e`
+   - macOS：`brew install node git`（没有 Homebrew 就用 [nodejs.org](https://nodejs.org/) 和 [git-scm.com](https://git-scm.com/) 的安装包）
+   - Linux：用发行版的包管理器，例如 `sudo apt install nodejs npm git`
+
+   装完开一个新终端（或刷新 PATH）再检查一次。完全没有终端（网页聊天）就直接说明装不了，请用户看 [findkori.com 的安装说明](https://findkori.com/#install)。
+2. **装给你自己**：运行 `npx -y github:findkori/medical-record-skill --agent <你的名字>`，名字从上面 `--agent` 的列表里选（`claude` 是默认值，可以不写）。你不在列表里，就运行 `npx -y github:findkori/medical-record-skill --agent agents`，或者用 skills 命令行工具加 `-a <你的名字>`。以 Codex 为例：`npx -y github:findkori/medical-record-skill --agent codex`。新对话里还是看不到这个 skill，可能是你的版本读别的文件夹：旧版 Codex 读 `~/.codex/skills`，就加 `--dir ~/.codex/skills` 再装一次。
+3. **开一个新对话。** skill 只在会话开始时加载。你能自己开新对话（会话）就直接开，在新对话里继续；开不了就具体告诉用户怎么开（例如点"新对话"按钮，或退出再重新启动命令行工具）。
+4. **在新对话里问用户从哪开始**：想整理谁的病历、文件现在放在哪。用户可以怎么说，见[怎么用](#怎么用)。
 
 ## 怎么用
 

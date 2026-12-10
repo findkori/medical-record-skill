@@ -8,7 +8,7 @@
       "displayName": "Kori: medical records",
       "source": "./skills/medical-record",
       "strict": false,
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Turn a family's real medical records, lab results and scans into traceable records, plain-language and clinician reports, and a to-check list.",
       "author": { "name": "The Kori Authors", "url": "https://findkori.com" },
       "homepage": "https://findkori.com",
